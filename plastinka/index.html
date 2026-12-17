@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PLASTINKA® — магазин винила</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="store.css" />
+    <script defer src="store.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="#top"
+        ><img src="logo.svg" alt="" />PLASTINKA<sup>®</sup></a
+      >
+      <nav>
+        <a href="#catalog">Каталог</a><button data-a="crate">3D-ящик</button
+        ><button data-a="about">О магазине</button>
+      </nav>
+      <aside>
+        <button data-a="likes" aria-label="Избранное" id="likes"></button
+        ><button data-a="cart" id="cart"></button
+        ><button data-a="menu" id="menu" aria-label="Меню">☰</button>
+      </aside>
+    </header>
+    <main id="top">
+      <section id="hero">
+        <div id="intro">
+          <small><i></i>ВИНИЛ · ПРОСЛУШИВАНИЕ · БАР</small>
+          <h1>СЛУШАЙ<br /><em>ГРОМЧЕ.</em></h1>
+        </div>
+        <div id="deck">
+          <button id="fallback" hidden data-a="play">Включить звук</button>
+        </div>
+        <div id="player">
+          <div class="row">
+            <button id="current"></button>
+            <div class="controls">
+              <button aria-label="Предыдущий релиз" data-a="prev"></button
+              ><button class="round" data-a="play" id="play"></button
+              ><button aria-label="Следующий релиз" data-a="next"></button>
+            </div>
+          </div>
+          <div class="row timeline">
+            <span id="time">0:00</span
+            ><input
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              aria-label="Позиция"
+              id="seek"
+            /><span id="duration"></span>
+          </div>
+          <div class="row settings">
+            <div>
+              СТОРОНА <button data-a="side" data-i="0">A</button
+              ><button data-a="side" data-i="1">B</button>
+            </div>
+            <div>
+              RPM <button data-a="speed" data-i="0">33⅓</button
+              ><button data-a="speed" data-i="1">45</button>
+            </div>
+            <div>
+              <button data-a="mute" aria-label="Звук"></button
+              ><input
+                id="volume"
+                aria-label="Громкость"
+                type="range"
+                value="68"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="catalog">
+        <div class="row title">
+          <h2>Каталог<sup id="total"></sup></h2>
+          <button class="solid" data-a="crate" id="crateBtn">
+            Листать в 3D ↗
+          </button>
+        </div>
+        <div class="tools">
+          <div id="genres"></div>
+          <label id="find"
+            ><input
+              type="search"
+              placeholder="Поиск"
+              aria-label="Найти релиз" /></label
+          ><select aria-label="Сортировка">
+            <option>По умолчанию</option>
+            <option>Сначала дешевле</option>
+            <option>Сначала дороже</option>
+            <option>По году</option>
+          </select>
+        </div>
+        <div id="grid"></div>
+      </section>
+    </main>
+    <footer>
+      <a href="#top" class="logo"><img src="logo.svg" alt="" />PLASTINKA</a
+      ><button data-a="about">О магазине</button
+      ><a
+        href="https://www.behance.net/gallery/259811549/PLASTINKA-ajdentika-vinilovogo-magazina"
+        target="_blank"
+        rel="noopener"
+        >Айдентика ↗</a
+      >
+    </footer>
+    <dialog aria-label="Магазин">
+      <button data-a="close" class="close" aria-label="Закрыть">×</button>
+      <div id="body"></div>
+      <div id="toast" role="status"></div>
+    </dialog>
+    <div id="note" role="status"></div>
+  </body>
+</html>

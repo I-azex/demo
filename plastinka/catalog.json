@@ -1,0 +1,128 @@
+[
+  {
+    "id": 0,
+    "artist": "Forma",
+    "title": "Trace",
+    "genre": "Breakbeat",
+    "bpm": 114,
+    "root": 55,
+    "tracks": [
+      "Rush",
+      "Shadow Run"
+    ],
+    "year": 2026,
+    "price": 3490
+  },
+  {
+    "id": 1,
+    "artist": "Ion Field",
+    "title": "Flux",
+    "genre": "Techno",
+    "bpm": 126,
+    "root": 49,
+    "tracks": [
+      "Alloy",
+      "Mercury"
+    ],
+    "year": 2025,
+    "price": 4290
+  },
+  {
+    "id": 2,
+    "artist": "Luna Sur",
+    "title": "Sol",
+    "genre": "House",
+    "bpm": 118,
+    "root": 65,
+    "tracks": [
+      "Calor",
+      "Noche"
+    ],
+    "year": 2024,
+    "price": 3790
+  },
+  {
+    "id": 3,
+    "artist": "North Lake",
+    "title": "Still",
+    "genre": "Ambient",
+    "bpm": 76,
+    "root": 73,
+    "tracks": [
+      "Haze",
+      "Pines"
+    ],
+    "year": 2023,
+    "price": 3200
+  },
+  {
+    "id": 4,
+    "artist": "Phase 04",
+    "title": "Pulse",
+    "genre": "Techno",
+    "bpm": 132,
+    "root": 55,
+    "tracks": [
+      "Signal",
+      "Channel 2"
+    ],
+    "year": 2026,
+    "price": 4590
+  },
+  {
+    "id": 5,
+    "artist": "Leo Miles",
+    "title": "After Hours",
+    "genre": "Downtempo",
+    "bpm": 85,
+    "root": 58,
+    "tracks": [
+      "Low Light",
+      "Back Room"
+    ],
+    "year": 2025,
+    "price": 3800
+  },
+  {
+    "id": 6,
+    "artist": "Mira Bay",
+    "title": "Tide",
+    "genre": "House",
+    "bpm": 120,
+    "root": 62,
+    "tracks": [
+      "High Water",
+      "Undertow"
+    ],
+    "year": 2024,
+    "price": 2990
+  },
+  {
+    "id": 7,
+    "artist": "Kern",
+    "title": "Bloc",
+    "genre": "Breakbeat",
+    "bpm": 108,
+    "root": 46,
+    "tracks": [
+      "Concrete",
+      "Module"
+    ],
+    "year": 2023,
+    "price": 4100
+  },
+  {
+    "id": 8,
+    "artist": "Ivy Lee",
+    "title": "Flora",
+    "genre": "Ambient",
+    "bpm": 82,
+    "root": 65,
+    "tracks": [
+      "Petal",
+      "Root"
+    ],
+    "year": 2026,
+    "price": 3390
+  }
+]
