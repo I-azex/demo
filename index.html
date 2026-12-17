@@ -1,219 +1,48 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>patlatyiroma — дизайн и разработка</title>
-<meta name="description" content="Роман Кожухарёв: постеры, обложки, сайты и интерфейсы с логикой — от идеи до работающей ссылки.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#060c0a; --bg2:#0a1511; --ink:#f1f6f3; --muted:#93a49d;
-    --aqua:#befdff; --line:rgba(255,255,255,.14); --card:#0c1814;
-    --max:1240px;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Montserrat',system-ui,sans-serif;}
-  a{color:inherit;text-decoration:none}
-  ::selection{background:var(--aqua);color:#04110d}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
-  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
-    background:linear-gradient(to bottom,rgba(6,12,10,.92),rgba(6,12,10,.55));border-bottom:1px solid var(--line);}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.02em;font-size:20px}
-  .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--aqua);box-shadow:0 0 18px var(--aqua)}
-  .nav-links{display:flex;gap:34px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.02em}
-  .nav-links a:hover{color:var(--ink)}
-  .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);padding:14px 22px;border-radius:999px;
-    font-weight:700;font-size:14px;transition:.2s;white-space:nowrap}
-  .btn:hover{border-color:var(--aqua);transform:translateY(-1px)}
-  .btn-aqua{background:var(--aqua);color:#04110d;border-color:var(--aqua)}
-  .btn-aqua:hover{box-shadow:0 10px 40px rgba(190,253,255,.25)}
-  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-  .hero .wrap{position:relative;z-index:2;padding-top:92px;padding-bottom:96px;
-    display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
-  .kicker{font-size:11px;letter-spacing:.28em;color:var(--aqua);font-weight:700;text-transform:uppercase}
-  h1{font-size:clamp(36px,3.9vw,56px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 26px;font-weight:900}
-  h1 .thin{color:var(--aqua)}
-  .lead{font-size:17px;line-height:1.65;color:#c3d2cb;max-width:540px;margin:0 0 36px}
-  .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-  .hint{font-size:12px;color:var(--muted);margin-top:18px;letter-spacing:.02em}
-  .hero-art{position:relative;height:520px;display:flex;align-items:center;justify-content:center}
-  .ring{position:absolute;left:50%;top:50%;border-radius:50%;
-    background-image:conic-gradient(from 210deg,rgba(255,255,255,0) 0deg,rgba(190,253,255,.85) 55deg,rgba(255,255,255,.95) 105deg,rgba(255,190,140,.55) 165deg,rgba(255,255,255,.15) 220deg,rgba(120,230,255,.5) 290deg,rgba(255,255,255,.9) 340deg,rgba(255,255,255,0) 360deg);
-    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));
-            mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));}
-  .r-a{width:470px;height:470px;transform:translate(-50%,-50%) rotate(-18deg);filter:blur(.6px);opacity:.95}
-  .r-b{width:330px;height:330px;transform:translate(-50%,-50%) rotate(24deg);opacity:.55;filter:blur(1.4px)}
-  .r-c{width:600px;height:600px;transform:translate(-50%,-50%) rotate(-42deg);opacity:.2;filter:blur(5px)}
-  .orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:470px;height:470px;border-radius:50%;
-    background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.5) 0%,rgba(190,253,255,.14) 25%,rgba(0,0,0,.25) 65%,rgba(0,0,0,.6) 100%);
-    filter:blur(2px);mix-blend-mode:screen;opacity:.85}
-  .halo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;filter:blur(110px);opacity:.4;
-    background:radial-gradient(circle,#1de3d2 0%,rgba(29,227,210,0) 65%)}
-  .grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;pointer-events:none;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
-  section{padding:96px 0;border-bottom:1px solid var(--line)}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px;flex-wrap:wrap}
-  h2{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.03em;line-height:1.02;margin:0;font-weight:900}
-  .sec-head p{margin:0;color:var(--muted);font-size:14px;max-width:360px;line-height:1.6}
-  .works{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-  .work{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);display:block;transition:.25s}
-  .work:hover{transform:translateY(-4px);border-color:rgba(190,253,255,.45)}
-  .work img{display:block;width:100%;height:460px;object-fit:cover;object-position:top center}
-  .work .meta{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-top:1px solid var(--line)}
-  .work .meta b{font-size:16px;letter-spacing:-.01em}
-  .work .meta span{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-  .demos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
-  .demo{border:1px solid var(--line);border-radius:16px;padding:22px;background:linear-gradient(160deg,#0d1a15,#08110d);transition:.25s}
-  .demo:hover{border-color:rgba(190,253,255,.4);transform:translateY(-3px)}
-  .demo .num{font-size:11px;color:var(--aqua);letter-spacing:.2em;font-weight:700}
-  .demo h3{font-size:20px;margin:12px 0 8px;letter-spacing:-.01em}
-  .demo p{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 18px}
-  .demo .go{font-size:13px;font-weight:700;color:var(--aqua)}
-  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .service{border-top:1px solid var(--line);padding-top:22px}
-  .service .n{font-size:12px;color:var(--aqua);font-weight:700;letter-spacing:.16em}
-  .service h3{font-size:19px;margin:14px 0 10px;letter-spacing:-.01em}
-  .service p{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
-  .contact{border-bottom:none;padding-bottom:70px}
-  .contact-box{border:1px solid var(--line);border-radius:24px;padding:clamp(30px,5vw,64px);
-    background:radial-gradient(120% 160% at 10% 0%,rgba(29,227,210,.16) 0%,rgba(6,12,10,0) 55%),linear-gradient(160deg,#0c1814,#07100c)}
-  .contact-box h2{max-width:760px}
-  .contact-box .lead{margin:18px 0 30px}
-  footer{padding:34px 0 46px;color:var(--muted);font-size:12px}
-  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-  .foot a:hover{color:var(--ink)}
-  @media(max-width:1000px){
-    .hero .wrap{grid-template-columns:1fr;gap:30px;padding-top:64px;padding-bottom:64px}
-    .hero-art{height:380px}.r-a{width:340px;height:340px}.r-b{width:240px;height:240px}.r-c{width:440px;height:440px}
-    .works{grid-template-columns:1fr}.work img{height:420px}
-    .services{grid-template-columns:repeat(2,1fr)}.demos{grid-template-columns:1fr}
-    .nav-links{display:none}
-  }
-  @media(max-width:560px){
-    section{padding:68px 0}.wrap{padding:0 20px}.work img{height:360px}
-    .services{grid-template-columns:1fr}.btn{width:100%;justify-content:center}
-    .cta-row{flex-direction:column;align-items:stretch}
-  }
-</style>
-</head>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роман Кожухарёв — графический дизайн и веб-разработка</title>
+<meta name="description" content="Портфолио Романа Кожухарёва. Постеры, айдентика и сайты. Попробуйте калькулятор, квиз и онлайн-запись.">
+<meta name="theme-color" content="#07090c"><link rel="icon" href="assets/rk.svg">
+<link rel="stylesheet" href="style.css"><link rel="modulepreload" href="sculpture.js">
+<script type="module" src="app.js"></script></head>
 <body>
-
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#top"><span class="dot"></span>patlatyiroma</a>
-    <nav class="nav-links">
-      <a href="#works">Работы</a>
-      <a href="#services">Услуги</a>
-      <a href="#contact">Контакты</a>
-    </nav>
-    <a class="btn btn-aqua" href="https://t.me/patlatyiroma" target="_blank" rel="noopener">Telegram ↗</a>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero">
-    <div class="grain"></div>
-    <div class="wrap">
-      <div>
-        <div class="kicker">Дизайн + разработка</div>
-        <h1>Сайты и графика,<br>которые работают<br>на <span class="thin">результат</span>.</h1>
-        <p class="lead">Постеры, обложки и айдентика — и сайты, которые не просто рассказывают о бизнесе, а помогают выбрать, рассчитать и оставить заявку. От первой идеи до работающей ссылки.</p>
-        <div class="cta-row">
-          <a class="btn btn-aqua" href="https://t.me/patlatyiroma" target="_blank" rel="noopener">Обсудить проект ↗</a>
-          <a class="btn" href="#works">Смотреть работы ↓</a>
-        </div>
-        <div class="hint">Отвечаю в течение дня · работаю по всей России и удалённо</div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="halo"></div>
-        <div class="ring r-c"></div>
-        <div class="ring r-a"></div>
-        <div class="ring r-b"></div>
-        <div class="orb"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="works">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Избранное</h2>
-        <p>Графика для Behance и живые интерфейсы, которые можно открыть и потрогать прямо сейчас.</p>
-      </div>
-      <div class="works">
-        <a class="work" href="https://www.behance.net/gallery/259808553/vse-po-planu-poster" target="_blank" rel="noopener">
-          <img src="assets/poster-plan.png" alt="Постер «Всё по плану»">
-          <div class="meta"><b>ВСЁ ПО ПЛАНУ</b><span>Постер · 2026</span></div>
-        </a>
-        <a class="work" href="https://www.behance.net/patlatyiroma" target="_blank" rel="noopener">
-          <img src="assets/poster-refraction.png" alt="Постер REFRACTION">
-          <div class="meta"><b>REFRACTION</b><span>Visual study · 2026</span></div>
-        </a>
-      </div>
-
-      <div class="demos">
-        <a class="demo" href="/cleaning/" target="_blank" rel="noopener">
-          <div class="num">01 — РАССЧИТАТЬ</div>
-          <h3>Калькулятор стоимости услуг</h3>
-          <p>Площадь, тип уборки и допуслуги. Цена меняется вместе с выбором.</p>
-          <div class="go">Открыть демо ↗</div>
-        </a>
-        <a class="demo" href="/quiz/" target="_blank" rel="noopener">
-          <div class="num">02 — ВЫБРАТЬ</div>
-          <h3>Квиз с пошаговой логикой</h3>
-          <p>Четыре коротких вопроса вместо длинного брифа. Запрос — в одном сообщении.</p>
-          <div class="go">Пройти квиз ↗</div>
-        </a>
-        <a class="demo" href="/booking/" target="_blank" rel="noopener">
-          <div class="num">03 — ЗАПИСАТЬСЯ</div>
-          <h3>Онлайн-запись и бронирование</h3>
-          <p>Услуги, стоимость, слоты и заявка в студию — без звонков.</p>
-          <div class="go">Попробовать запись ↗</div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="services">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Что я делаю</h2>
-        <p>Один человек на дизайн и код — меньше согласований, быстрее результат.</p>
-      </div>
-      <div class="services">
-        <div class="service"><div class="n">01</div><h3>Постеры и айдентика</h3><p>Афиши, обложки, визуальный язык мероприятия или бренда. Крупная типографика, сильное настроение.</p></div>
-        <div class="service"><div class="n">02</div><h3>Сайты и лендинги</h3><p>Структура, дизайн и вёрстка. Быстрые, аккуратные, с понятной логикой для клиента.</p></div>
-        <div class="service"><div class="n">03</div><h3>Калькуляторы, квизы, запись</h3><p>Интерактивные сценарии, которые снимают с менеджера рутину и доводят до заявки.</p></div>
-        <div class="service"><div class="n">04</div><h3>Обложки для сообществ</h3><p>Оформление ВК и Telegram: обложки, шаблоны, серии — в едином стиле.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <div class="contact-box">
-        <div class="kicker">Свободен для новых проектов</div>
-        <h2>Ваша задача может быть следующей.</h2>
-        <p class="lead">Напишите, что нужно упростить, показать или продать. Предложу формат, сроки и стоимость — без длинных брифов.</p>
-        <div class="cta-row">
-          <a class="btn btn-aqua" href="https://t.me/patlatyiroma" target="_blank" rel="noopener">Заказать в Telegram ↗</a>
-          <a class="btn" href="https://www.behance.net/patlatyiroma" target="_blank" rel="noopener">Портфолио на Behance</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <div>© 2026 Роман Кожухарёв · kozhuharyov.ru</div>
-    <div><a href="https://t.me/patlatyiroma" target="_blank" rel="noopener">Telegram</a> &nbsp;·&nbsp; <a href="https://www.behance.net/patlatyiroma" target="_blank" rel="noopener">Behance</a></div>
-  </div>
-</footer>
-
-</body>
-</html>
+<a class="skip" href="#work">К работам</a>
+<div id="space"><canvas aria-hidden="true"></canvas></div>
+<header><a href="#top" class="mark" aria-label="Роман Кожухарёв, в начало">РК <i>/</i> 26</a>
+<nav id="links"><a href="#work">Работы</a><a href="#web">Демо</a><a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#contact">Контакты</a></nav>
+<a class="tg" href="https://t.me/patlatyiroma" target="_blank" rel="noopener">Telegram ↗</a><button id="menu" aria-expanded="false" aria-controls="links">Меню</button></header>
+<main>
+<section id="top">
+<div id="stage" aria-hidden="true"></div>
+<div class="identity"><h1>patlatyiroma</h1><p>Роман Кожухарёв <i>/</i> Дизайн и разработка</p></div>
+<div class="bar"><a href="https://www.behance.net/patlatyiroma" target="_blank" rel="noopener">Behance ↗</a>
+<a class="caption" href="#work">Refraction <i>/</i> К работам ↓</a>
+<div class="controls"><button id="light" aria-pressed="false">Свет ◐</button><button id="motion" aria-pressed="false" aria-label="Остановить движение">Ⅱ</button></div></div>
+</section>
+<section id="work" class="chapter">
+<div class="tag">01 <i>/</i> Избранное</div><h2>Работы<span>.</span></h2>
+<div class="gallery">
+<div class="list" aria-label="Выбрать проект"></div>
+<figure><a id="art" target="_blank" rel="noopener"><img id="image" alt=""><span>На Behance ↗</span></a>
+<figcaption><div aria-live="polite"><b id="name"></b><p id="description"></p></div><div class="arrows"><button aria-label="Предыдущая работа">←</button><button aria-label="Следующая работа">→</button></div></figcaption></figure>
+</div></section>
+<section id="web" class="chapter"><div class="tag">02 <i>/</i> Веб-разработка</div>
+<h2>Попробовать<span>.</span></h2><div class="demos"></div></section>
+<section id="about" class="chapter"><div class="tag">03 <i>/</i> Обо мне</div>
+<h2>Я Роман<br>Кожухарёв<span>.</span></h2>
+<p>Начинаю с вопроса, что человек должен заметить первым. На постере это может быть одна фраза. На сайте — цена, свободное время или ответ на вопрос «что мне подойдёт?»</p>
+<p>Сам рисую графику и пишу код. Работаю удалённо с заказчиками по всей России.</p>
+</section>
+<section id="services" class="chapter"><div class="tag">04 <i>/</i> Услуги</div>
+<h2>Что я делаю<span>.</span></h2>
+<details open><summary>Постеры и айдентика</summary><p>Придумаю визуальный язык для бренда или события. Соберу афишу, подберу шрифты и цвета, покажу, как они работают на разных носителях.</p></details>
+<details><summary>Сайты и лендинги</summary><p>Разберу материалы, соберу структуру, нарисую интерфейс и сверстаю его. Проверю, как сайт работает на телефоне и компьютере.</p></details>
+<details><summary>Калькуляторы, квизы, запись</summary><p>Переведу правила расчёта или подбора в понятные шаги. Клиент сможет узнать стоимость, выбрать вариант или заполнить заявку.</p><a href="#web">Проверить на демо ↑</a></details>
+<details><summary>Графика для соцсетей</summary><p>Оформлю сообщество во ВКонтакте или Telegram. Сделаю обложки и шаблоны, чтобы новые публикации продолжали серию.</p></details>
+</section>
+<section id="contact"><div class="tag">05 <i>/</i> Контакты</div><h2>Обсудим<br>проект?</h2>
+<a class="write" href="https://t.me/patlatyiroma" target="_blank" rel="noopener">@patlatyiroma ↗</a><p>Пишу в ответ в течение дня.</p>
+<footer><span>© 2026 Роман Кожухарёв</span><a href="https://www.behance.net/patlatyiroma" target="_blank" rel="noopener">Behance ↗</a><a href="#top">Наверх ↑</a></footer>
+</section></main>
+</body></html>
